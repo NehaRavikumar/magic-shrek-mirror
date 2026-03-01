@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Mirror</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="scene" aria-label="Magic mirror experience">
+    <div class="mirror" id="mirror">
+      <div class="loading is-hidden" id="loading">Generating mirror...</div>
+
+      <div class="capture-ui" id="captureUI">
+        <p class="capture-title">Capture Your Reflection</p>
+        <video id="webcam" autoplay playsinline muted></video>
+        <div class="capture-actions">
+          <button id="captureBtn" type="button">Capture Photo</button>
+        </div>
+        <p class="capture-note">Use `http://localhost` to enable camera access.</p>
+      </div>
+
+      <div class="glass-wrap" id="glassWrap" aria-hidden="true">
+        <div class="oval-mask" id="ovalMask">
+          <canvas id="mirrorCanvas"></canvas>
+          <div class="vignette"></div>
+          <div class="glare"></div>
+        </div>
+      </div>
+
+      <img class="frame" src="frame.png" alt="Ornate mirror frame" />
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-segmentation"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/depth-estimation"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
